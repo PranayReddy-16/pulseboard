@@ -284,6 +284,7 @@ export async function seedDatabase() {
     },
   ]);
 
+  await Task.syncIndexes();
   logger.info('Database seeded! Demo account: demo@pulseboard.dev / DemoPass123!');
 }
 

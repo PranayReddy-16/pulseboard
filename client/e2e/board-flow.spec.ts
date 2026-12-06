@@ -26,6 +26,8 @@ test.describe('PulseBoard E2E Flow', () => {
     await page.goto('/login');
     await page.getByRole('button', { name: /Try Live Demo Account/i }).click();
     await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page.getByText('Workspace Overview')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Search tasks & projects/i })).toBeVisible();
 
     await page.keyboard.press('Control+k');
     const searchInput = page.getByPlaceholder(/Search tasks, keys/i);

@@ -74,7 +74,7 @@ jobs:
           npm --prefix server run seed
           npm --prefix server start &
           npm --prefix client run dev &
-          npx wait-on http://localhost:5000/api/v1/health http://localhost:5173
+          npx -y wait-on http-get://localhost:5000/api/v1/health http-get://localhost:5173 --timeout 60000
           npm --prefix client run test:e2e
 
   deploy-hooks:
